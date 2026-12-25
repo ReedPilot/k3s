@@ -44,6 +44,8 @@ type Server struct {
 	DataDir                  string
 	DisableAgent             bool
 	KubeConfigOutput         string
+	KubeconfigSymlink        string
+	DisableKubeconfigSymlink bool
 	KubeConfigMode           string
 	KubeConfigGroup          string
 	HelmJobImage             string
@@ -118,6 +120,16 @@ type Server struct {
 }
 
 var (
+	KubeconfigSymlinkFlag = &cli.StringFlag{
+		Name:        "kubeconfig-symlink",
+		Usage:       "(cluster) Symlink path for the admin kubeconfig. Defaults to /etc/rancher/k3s/k3s.yaml",
+		Destination: &ServerConfig.KubeconfigSymlink,
+	}
+	DisableKubeconfigSymlinkFlag = &cli.BoolFlag{
+		Name:        "disable-kubeconfig-symlink",
+		Usage:       "(cluster) Do not create the admin kubeconfig symlink",
+		Destination: &ServerConfig.DisableKubeconfigSymlink,
+	}
 	ServerConfig Server
 	DataDirFlag  = &cli.StringFlag{
 		Name:        "data-dir",
@@ -610,6 +622,10 @@ var ServerFlags = []cli.Flag{
 	VPNAuth,
 	VPNAuthFile,
 	ExtraKubeletArgs,
+	NodeConfigDirFlag,
+	CNICacheDirFlag,
+	KubeconfigSymlinkFlag,
+	DisableKubeconfigSymlinkFlag,
 	ExtraKubeProxyArgs,
 	ProtectKernelDefaultsFlag,
 	&cli.BoolFlag{

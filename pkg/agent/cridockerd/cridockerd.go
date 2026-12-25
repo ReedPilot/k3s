@@ -81,6 +81,9 @@ func getDockerCRIArgs(cfg *config.Node) []string {
 	if cfg.AgentConfig.CNIBinDir != "" {
 		argsMap["cni-bin-dir"] = cfg.AgentConfig.CNIBinDir
 	}
+	if cfg.AgentConfig.CNICacheDir != "" {
+		argsMap["cni-cache-dir"] = cfg.AgentConfig.CNICacheDir
+	}
 	if cfg.AgentConfig.CNIPlugin {
 		argsMap["network-plugin"] = "cni"
 	}

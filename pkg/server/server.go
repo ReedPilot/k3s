@@ -421,8 +421,14 @@ func writeKubeConfig(certs string, config *Config) error {
 		def = false
 	}
 	kubeConfigSymlink := kubeConfig
+	if config.ControlConfig.KubeconfigSymlink != "" {
+		kubeConfigSymlink = config.ControlConfig.KubeconfigSymlink
+	}
 	if config.ControlConfig.KubeConfigOutput != "" {
 		kubeConfig = config.ControlConfig.KubeConfigOutput
+	}
+	if config.ControlConfig.DisableKubeconfigSymlink {
+		kubeConfigSymlink = kubeConfig
 	}
 
 	if isSymlink(kubeConfigSymlink) {

@@ -484,6 +484,9 @@ func get(ctx context.Context, envInfo *cmds.Agent, proxy proxy.Proxy) (*config.N
 		nodePasswordRoot = filepath.Join(envInfo.DataDir, "agent")
 	}
 	nodeConfigPath := filepath.Join(nodePasswordRoot, "etc", "rancher", "node")
+	if envInfo.NodeConfigDir != "" {
+		nodeConfigPath = envInfo.NodeConfigDir
+	}
 	if err := os.MkdirAll(nodeConfigPath, 0755); err != nil {
 		return nil, err
 	}
@@ -677,6 +680,7 @@ func get(ctx context.Context, envInfo *cmds.Agent, proxy proxy.Proxy) (*config.N
 	}
 
 	nodeConfig.AgentConfig.ExtraKubeletArgs = envInfo.ExtraKubeletArgs.Value()
+	nodeConfig.AgentConfig.CNICacheDir = envInfo.CNICacheDir
 	nodeConfig.AgentConfig.ExtraKubeProxyArgs = envInfo.ExtraKubeProxyArgs.Value()
 	nodeConfig.AgentConfig.NodeTaints = envInfo.Taints.Value()
 	nodeConfig.AgentConfig.NodeLabels = envInfo.Labels.Value()

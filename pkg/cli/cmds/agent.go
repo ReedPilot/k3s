@@ -51,6 +51,8 @@ type Agent struct {
 	SystemDefaultRegistry    string
 	AirgapExtraRegistry      cli.StringSlice
 	ExtraKubeletArgs         cli.StringSlice
+	NodeConfigDir            string
+	CNICacheDir              string
 	ExtraKubeProxyArgs       cli.StringSlice
 	Labels                   cli.StringSlice
 	Taints                   cli.StringSlice
@@ -200,6 +202,16 @@ var (
 		EnvVars:     []string{version.ProgramUpper + "_RESOLV_CONF"},
 		Destination: &AgentConfig.ResolvConf,
 	}
+	NodeConfigDirFlag = &cli.StringFlag{
+		Name:        "node-config-dir",
+		Usage:       "(agent/node) Directory for the node password and node id. Defaults to /etc/rancher/node",
+		Destination: &AgentConfig.NodeConfigDir,
+	}
+	CNICacheDirFlag = &cli.StringFlag{
+		Name:        "cni-cache-dir",
+		Usage:       "(agent/networking) CNI cache directory. Defaults to /var/lib/cni",
+		Destination: &AgentConfig.CNICacheDir,
+	}
 	ExtraKubeletArgs = &cli.StringSliceFlag{
 		Name:        "kubelet-arg",
 		Usage:       "(agent/flags) Customized flag for kubelet process",
@@ -324,6 +336,8 @@ func NewAgentCommand(action func(ctx *cli.Context) error) *cli.Command {
 			FlannelConfFlag,
 			FlannelCniConfFileFlag,
 			ExtraKubeletArgs,
+			NodeConfigDirFlag,
+			CNICacheDirFlag,
 			ExtraKubeProxyArgs,
 			// Experimental flags
 			EnablePProfFlag,

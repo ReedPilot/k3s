@@ -155,6 +155,9 @@ func run(app *cli.Context, cfg *cmds.Server, leaderControllers server.CustomCont
 	serverConfig.ControlConfig.Datastore.WaitGroup = wg
 	serverConfig.ControlConfig.DataDir = cfg.DataDir
 	serverConfig.ControlConfig.KubeConfigOutput = cfg.KubeConfigOutput
+	serverConfig.ControlConfig.KubeconfigSymlink = cfg.KubeconfigSymlink
+	serverConfig.ControlConfig.DisableKubeconfigSymlink = cfg.DisableKubeconfigSymlink
+	serverConfig.ControlConfig.NodeConfigDir = cmds.AgentConfig.NodeConfigDir
 	serverConfig.ControlConfig.KubeConfigMode = cfg.KubeConfigMode
 	serverConfig.ControlConfig.KubeConfigGroup = cfg.KubeConfigGroup
 	serverConfig.ControlConfig.HelmJobImage = cfg.HelmJobImage

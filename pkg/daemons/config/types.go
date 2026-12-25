@@ -137,6 +137,7 @@ type Agent struct {
 	ClientCA                string
 	CNIBinDir               string
 	CNIConfDir              string
+	CNICacheDir             string
 	ExtraKubeletArgs        []string
 	ExtraKubeProxyArgs      []string
 	PauseImage              string
@@ -205,6 +206,9 @@ type Control struct {
 	Token                    string `json:"-"`
 	ServiceNodePortRange     *utilnet.PortRange
 	KubeConfigOutput         string
+	KubeconfigSymlink        string
+	DisableKubeconfigSymlink bool
+	NodeConfigDir            string
 	KubeConfigMode           string
 	KubeConfigGroup          string
 	HelmJobImage             string
