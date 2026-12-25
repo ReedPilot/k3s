@@ -12,6 +12,21 @@ K3s - Lightweight Kubernetes
 
 Lightweight Kubernetes.  Production ready, easy to install, half the memory, all in a binary less than 100 MB.
 
+## Configurable data paths
+
+This branch is based on `v1.36.5+k3s1`. It keeps the official default paths and adds flags so node state, kubeconfig, and CNI cache can live outside the system directories.
+
+| Flag | Default | Purpose |
+| --- | --- | --- |
+| `--node-config-dir` | `/etc/rancher/node` | Directory for the node password and node id |
+| `--kubeconfig-symlink` | `/etc/rancher/k3s/k3s.yaml` | Symlink path for the admin kubeconfig |
+| `--disable-kubeconfig-symlink` | off | Write the admin kubeconfig only to `--write-kubeconfig` |
+| `--cni-cache-dir` | `/var/lib/cni` | CNI result cache. Also written to the embedded containerd `cache_dir`, and passed to cri-dockerd as `--cni-cache-dir` |
+
+The embedded kubelet accepts `--kubelet-arg=container-logs-dir=...` and `--kubelet-arg=device-plugin-dir=...`. Those flags come from the matching `ReedPilot/k3s-kubernetes` branch. The embedded containerd `cache_dir` comes from the matching `ReedPilot/k3s-containerd` branch.
+
+
+
 Great for:
 
 * Edge
